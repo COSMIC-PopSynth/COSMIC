@@ -17,6 +17,7 @@ from cosmic.sample.sampler.cmc import CMCSample
 from cosmic.sample.cmc import elson
 from cosmic.sample.initialcmctable import InitialCMCTable
 from scipy.optimize import curve_fit
+from scipy.stats import truncnorm
 from cosmic.utils import a_from_p, p_from_a
 import tempfile
 
@@ -40,8 +41,12 @@ FLAT_SLOPE = 0.0
 THERMAL_SLOPE = 4.0
 SANA12_ECC_POWER_LAW = -0.45
 SANA12_ECC_POWER_LAW_ROUND = -0.5
-MEAN_RAGHAVAN = 4.9
-SIGMA_RAGHAVAN = 2.3
+# Raghavan+2010 log-normal period fit (Section 3.3, Figure 13)
+MEAN_RAGHAVAN = 5.03
+SIGMA_RAGHAVAN = 2.28
+# martinez26 keeps mean_logP = 4.9, sigma_logP = 2.3 for low-mass primaries
+MEAN_MARTINEZ26_LOWMASS = 4.9
+SIGMA_MARTINEZ26_LOWMASS = 2.3
 CLOSE_BINARY_FRAC = 0.42
 
 
@@ -381,10 +386,14 @@ class TestSample(unittest.TestCase):
         porb,aRL_over_a = SAMPLECLASS.sample_porb(
             mass1, mass2, rad1, rad2, 'raghavan10', size=mass1.size
         )
-        log_porb_mean = np.mean(np.log10(porb))
-        log_porb_sigma = np.std(np.log10(porb))
-        self.assertTrue(np.round(log_porb_mean, 1) >= MEAN_RAGHAVAN-0.15)
-        self.assertEqual(np.round(log_porb_sigma, 0), np.round(SIGMA_RAGHAVAN, 0))
+        # compare with the moments of the log-normal truncated to 0 < log10(P/day) < 9;
+        # the standard error of the mean is ~0.005 for 2e5 samples
+        expected = truncnorm(
+            -MEAN_RAGHAVAN/SIGMA_RAGHAVAN, (9-MEAN_RAGHAVAN)/SIGMA_RAGHAVAN,
+            loc=MEAN_RAGHAVAN, scale=SIGMA_RAGHAVAN
+        )
+        self.assertAlmostEqual(np.mean(np.log10(porb)), expected.mean(), delta=0.02)
+        self.assertAlmostEqual(np.std(np.log10(porb)), expected.std(), delta=0.02)
 
         # next check martinez26 for low mass
         met = 2e-4 # 1/100 solar
@@ -396,8 +405,8 @@ class TestSample(unittest.TestCase):
         porb_low_mass = porb[mass1 < feccsn_mass]
         log_porb_mean = np.mean(np.log10(porb_low_mass))
         log_porb_sigma = np.std(np.log10(porb_low_mass))
-        self.assertTrue(np.round(log_porb_mean, 1) >= MEAN_RAGHAVAN-0.15)
-        self.assertEqual(np.round(log_porb_sigma, 0), np.round(SIGMA_RAGHAVAN, 0))
+        self.assertTrue(np.round(log_porb_mean, 1) >= MEAN_MARTINEZ26_LOWMASS-0.15)
+        self.assertEqual(np.round(log_porb_sigma, 0), np.round(SIGMA_MARTINEZ26_LOWMASS, 0))
 
         # check martinez26_ecsn for low mass
         porb,aRL_over_a = SAMPLECLASS.sample_porb(
@@ -407,8 +416,8 @@ class TestSample(unittest.TestCase):
         porb_low_mass = porb[mass1 < ecsn_mass]
         log_porb_mean = np.mean(np.log10(porb_low_mass))
         log_porb_sigma = np.std(np.log10(porb_low_mass))
-        self.assertTrue(np.round(log_porb_mean, 1) >= MEAN_RAGHAVAN-0.15)
-        self.assertEqual(np.round(log_porb_sigma, 0), np.round(SIGMA_RAGHAVAN, 0))
+        self.assertTrue(np.round(log_porb_mean, 1) >= MEAN_MARTINEZ26_LOWMASS-0.15)
+        self.assertEqual(np.round(log_porb_sigma, 0), np.round(SIGMA_MARTINEZ26_LOWMASS, 0))
 
         # check martinez_26 for high mass
         m1_high = mass1+feccsn_mass

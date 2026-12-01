@@ -1,6 +1,11 @@
 # COSMIC Changelog 
 ## Prepend only please!
 
+## 4.3.7
+
+- Bug fixes
+    - ``porb_model = 'raghavan10'`` now samples log10(P/day) from a log normal with mean 5.03 and sigma 2.28, the fit in <a class='reference external' href='https://scixplorer.org/abs/2010ApJS..190....1R/abstract'>Raghavan+2010</a> (Section 3.3, Fig. 13). It previously used 4.9 and 2.3, which ``martinez26`` keeps
+
 ## 4.3.6
 
 This release is centred around several (relatively small) fixes to the supernova kick routine.
