@@ -939,8 +939,8 @@ class Sample(object):
             following the implementation of
             `Renzo+2019 <https://ui.adsabs.harvard.edu/abs/2019A%26A...624A..66R/abstract>_`
             and flat in log otherwise
-            raghavan10 : log normal orbital periods in days with mean_logP = 4.9 
-            and sigma_logP = 2.3 between 0 < log10(P/day) < 9  following 
+            raghavan10 : log normal orbital periods in days with mean_logP = 5.03 
+            and sigma_logP = 2.28 between 0 < log10(P/day) < 9  following 
             `Raghavan+2010 <https://ui.adsabs.harvard.edu/abs/2010ApJS..190....1R/abstract>_`
             moe19 : log normal orbital periods in days with mean_logP = 4.9 
             and sigma_logP = 2.3 between 0 < log10(P/day) < 9  following 
@@ -1083,8 +1083,9 @@ class Sample(object):
 
             lower = 0
             upper = log10_porb_max
-            mu = 4.9
-            sigma = 2.3
+            # Raghavan+2010 Section 3.3 and Figure 13
+            mu = 5.03
+            sigma = 2.28
 
             porb = 10 ** (scipy.stats.truncnorm.rvs(
                 (lower-mu)/sigma,(upper-mu)/sigma, loc=mu, scale=sigma, size=size
