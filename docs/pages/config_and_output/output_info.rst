@@ -243,7 +243,7 @@ The words above have been known to be confusing to almost all people; the intera
           <div class="kg-sliders">
             <div class="kg-ctl"><label for="kg-ecc">Eccentricity e</label><output data-kg-out="ecc"></output><input id="kg-ecc" data-kg="ecc" type="range" min="0" max="0.9" step="0.01" value="0.5"></div>
             <div class="kg-ctl"><label for="kg-M">Mean anomaly M</label><output data-kg-out="M"></output><input id="kg-M" data-kg="M" type="range" min="0" max="360" step="1" value="60"></div>
-            <div class="kg-ctl"><label for="kg-loga">Semi-major axis a</label><output data-kg-out="loga"></output><input id="kg-loga" data-kg="loga" type="range" min="0" max="3" step="0.01" value="1.7"></div>
+            <div class="kg-ctl"><label for="kg-loga">Semi-major axis a</label><output data-kg-out="loga"></output><input id="kg-loga" data-kg="loga" type="range" min="0" max="4" step="0.01" value="1.7"></div>
             <div class="kg-ctl"><label for="kg-theta">Kick azimuth θ</label><output data-kg-out="theta"></output><input id="kg-theta" data-kg="theta" type="range" min="0" max="360" step="0.1" value="60"></div>
             <div class="kg-ctl"><label for="kg-phi">Kick latitude φ</label><output data-kg-out="phi"></output><input id="kg-phi" data-kg="phi" type="range" min="-90" max="90" step="1" value="30"></div>
             <div class="kg-ctl"><label for="kg-vk">Kick speed v<sub>k</sub></label><output data-kg-out="vk"></output><input id="kg-vk" data-kg="vk" type="range" min="0" max="500" step="1" value="100"></div>
