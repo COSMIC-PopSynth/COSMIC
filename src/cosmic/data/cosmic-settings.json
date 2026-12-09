@@ -115,7 +115,7 @@
                     },
                     {
                         "name": "raghavan10",
-                        "description": "Sample log normal orbital periods in days with mean_logP = 4.9 and sigma_logP = 2.3 between \\(0 < \\log_{10}(P / {\\rm day}) < 9\\) following <a href='https://ui.adsabs.harvard.edu/abs/2010ApJS..190....1R/abstract'>Raghavan+2010 </a>"
+                        "description": "Sample log normal orbital periods in days with mean_logP = 5.03 and sigma_logP = 2.28 between \\(0 < \\log_{10}(P / {\\rm day}) < 9\\) following <a href='https://ui.adsabs.harvard.edu/abs/2010ApJS..190....1R/abstract'>Raghavan+2010 </a>"
                     },
                     {
                         "name": "moe19",
