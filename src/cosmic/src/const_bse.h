@@ -79,5 +79,10 @@
      &            z_match_limit, METISSE_verbose
       LOGICAL bcm_err
       COMMON/ ER_FLAGS/ bcm_err
+*
+* Blocks that evolv2 writes to, so that it can be called from several
+* OpenMP threads at once. These are comments without -fopenmp.
+!$OMP THREADPRIVATE(/RAND1/,/RAND2/,/MTVARS/,/TRACKERS/,/WINDVARS/)
+!$OMP THREADPRIVATE(/SNVARS/,/CMCPASS/,/BINARY/,/COL/)
       
 *

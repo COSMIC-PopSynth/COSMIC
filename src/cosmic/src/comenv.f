@@ -55,6 +55,7 @@
       REAL*8 bhspin1,bhspin2,dtm
       REAL*8 deltam_1,deltam_2
       common /fall/fallback
+!$OMP THREADPRIVATE(/fall/)
       INTEGER formation1,formation2
       REAL*8 sigmahold
       REAL*8 AURSUN,K3

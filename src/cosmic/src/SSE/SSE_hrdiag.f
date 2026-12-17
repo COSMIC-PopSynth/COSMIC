@@ -33,6 +33,7 @@
       parameter(mlp=12.d0,tiny=1.0d-14)
       real*8 mass0,mt0,mtc
       common /fall/fallback
+!$OMP THREADPRIVATE(/fall/)
       REAL*8 fallback
       REAL ran3
       EXTERNAL ran3
