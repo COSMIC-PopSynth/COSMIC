@@ -193,6 +193,7 @@
       REAL*8 deltam1_bcm,deltam2_bcm,b01_bcm,b02_bcm
       REAL*8 B(2),Bbot,omdot,b_mdot,b_mdot_lim,evolve_type
       COMMON /fall/fallback
+!$OMP THREADPRIVATE(/fall/)
       REAL ran3
       EXTERNAL ran3
 *

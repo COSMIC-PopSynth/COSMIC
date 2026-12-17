@@ -81,6 +81,7 @@
             
         INTEGER :: using_cmc
         COMMON /CMCPASS/ using_cmc
+!$OMP THREADPRIVATE(/CMCPASS/)
         
         character(len=strlen) :: string1,string2
         load_tracks = .false.

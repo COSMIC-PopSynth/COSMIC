@@ -4,6 +4,7 @@
       INCLUDE 'const_bse.h'
       
       common /fall/fallback
+!$OMP THREADPRIVATE(/fall/)
       REAL*8 fallback
       real*8 zpars(20)
 
@@ -604,6 +605,7 @@
       INCLUDE 'const_bse.h'
 
       common /fall/fallback
+!$OMP THREADPRIVATE(/fall/)
       REAL*8 fallback
 
       real ran3
