@@ -45,7 +45,7 @@ jobs:
 
     - name: Set up Fortran (macOS)
       if: runner.os == 'macOS'
-      uses: fortran-lang/setup-fortran@1f630c95fa9e0c941248f52e4674260139020365 # v1.11.0
+      uses: fortran-lang/setup-fortran@58ce1d6468104b254e86ec3bbf9c7107f39b73a5 # v1.11.3
       with:
         compiler: gcc
         version: '13'
